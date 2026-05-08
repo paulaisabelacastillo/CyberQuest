@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CyberQuest | Password Challenge</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+<style>
+
+body{
+    font-family:'Sora',sans-serif;
+    background:#FAF9F6;
+    overflow-x:hidden;
+    color:#0E155E;
+}
+
+.glass-card{
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.8);
+}
+
+.cta-gradient{
+    background:linear-gradient(135deg,#206ABC,#7997E6);
+}
+
+.cyber-glow{
+    box-shadow:0 0 30px rgba(121,151,230,0.25);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="fixed inset-0 overflow-hidden -z-10">
+
+<div class="absolute top-10 left-10 w-96 h-96 bg-pink-400/20 rounded-full blur-[120px]"></div>
+
+<div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-400/20 rounded-full blur-[120px]"></div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-12 py-4 bg-white/50 backdrop-blur-xl border-b border-white/20 shadow-[0_0_20px_rgba(179,122,212,0.2)]">
+
+<div class="flex items-center gap-3">
+
+<img src="img/logo.png"
+alt="CyberQuest Logo"
+class="w-12 h-12 object-contain">
+
+<div class="text-[32px] font-extrabold text-[#ff65c5]">
+    CyberQuest
+</div>
+
+</div>
+
+<!-- MENU -->
+
+<div class="hidden md:flex items-center gap-10">
+
+<a class="hover:text-[#206ABC] transition-all" href="home.html">
+    Home
+</a>
+
+<a class="font-bold text-[#206ABC] border-b-2 border-[#206ABC] pb-1" href="missions.html">
+    Mission Hub
+</a>
+
+<a class="hover:text-[#206ABC] transition-all" href="learn.html">
+    Learn Center
+</a>
+
+</div>
+
+<!-- BUTTONS -->
+
+<div class="flex items-center gap-4">
+
+<button onclick="openModal('login')"
+class="px-5 py-2 rounded-full border border-[#206ABC]/20 text-[#206ABC] hover:bg-[#206ABC]/10 transition-all font-bold">
+
+    Login
+
+</button>
+
+<button onclick="openModal('register')"
+class="cta-gradient text-white px-6 py-2 rounded-full font-bold shadow-lg hover:scale-105 transition-all">
+
+    Sign Up
+
+</button>
+
+</div>
+
+</nav>
+
+<!-- MAIN -->
+
+<section class="min-h-screen pt-40 px-10 pb-20">
+
+<div class="max-w-4xl mx-auto">
+
+<!-- TITLE -->
+
+<div class="text-center mb-16">
+
+<h1 class="text-6xl font-extrabold mb-6 text-[#0E155E]">
+    Password Challenge
+</h1>
+
+<p class="text-2xl text-[#206ABC] font-semibold">
+    Create a strong password and protect your digital identity.
+</p>
+
+</div>
+
+<!-- GAME CARD -->
+
+<div class="glass-card rounded-[2rem] p-10 cyber-glow">
+
+<!-- ICON -->
+
+<div class="w-24 h-24 rounded-[2rem] bg-[#B37AD4]/20 flex items-center justify-center mx-auto mb-10">
+
+<span class="material-symbols-outlined text-[#B37AD4] text-6xl">
+password
+</span>
+
+</div>
+
+<!-- INPUT -->
+
+<label class="block text-2xl font-bold mb-4 text-[#206ABC]">
+
+Enter Your Password
+
+</label>
+
+<input
+type="text"
+id="passwordInput"
+placeholder="Type your password..."
+class="w-full rounded-[1.5rem] border border-white/50 bg-white shadow-md px-6 py-5 text-[#1a237e] text-2xl mb-8 focus:outline-none focus:ring-4 focus:ring-[#B37AD4]/40">
+
+<!-- BUTTON -->
+
+<button
+onclick="checkPassword()"
+class="w-full py-5 rounded-[1.5rem] cta-gradient text-white text-2xl font-bold hover:scale-[1.02] transition-all shadow-[0_0_25px_rgba(121,151,230,0.45)]">
+
+    Analyze Password
+
+</button>
+
+<!-- RESULT -->
+
+<div id="resultBox" class="hidden mt-10">
+
+<div id="strengthText" class="text-3xl font-extrabold mb-4"></div>
+
+<div class="w-full bg-slate-200 rounded-full h-6 overflow-hidden">
+
+<div id="strengthBar" class="h-full rounded-full transition-all duration-500"></div>
+
+</div>
+
+<p id="feedbackText" class="mt-6 text-xl text-slate-700 leading-relaxed"></p>
+
+</div>
+
+</div>
+
+<!-- TIPS -->
+
+<div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+<div class="glass-card p-6 rounded-[1.5rem]">
+
+<h3 class="text-xl font-bold text-[#206ABC] mb-3">
+    Use Symbols
+</h3>
+
+<p class="text-slate-600">
+    Add symbols like ! @ # $ to make passwords stronger.
+</p>
+
+</div>
+
+<div class="glass-card p-6 rounded-[1.5rem]">
+
+<h3 class="text-xl font-bold text-[#206ABC] mb-3">
+    Mix Letters
+</h3>
+
+<p class="text-slate-600">
+    Use uppercase and lowercase letters together.
+</p>
+
+</div>
+
+<div class="glass-card p-6 rounded-[1.5rem]">
+
+<h3 class="text-xl font-bold text-[#206ABC] mb-3">
+    Make It Long
+</h3>
+
+<p class="text-slate-600">
+    Longer passwords are harder for hackers to crack.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SCRIPT -->
+
+<script>
+
+function checkPassword(){
+
+const password = document.getElementById("passwordInput").value;
+
+const resultBox = document.getElementById("resultBox");
+
+const strengthText = document.getElementById("strengthText");
+
+const strengthBar = document.getElementById("strengthBar");
+
+const feedbackText = document.getElementById("feedbackText");
+
+resultBox.classList.remove("hidden");
+
+let strength = 0;
+
+
+// PASSWORD RULES
+
+if(password.length >= 8){
+    strength++;
+}
+
+if(/[A-Z]/.test(password)){
+    strength++;
+}
+
+if(/[0-9]/.test(password)){
+    strength++;
+}
+
+if(/[!@#$%^&*(),.?":{}|<>]/.test(password)){
+    strength++;
+}
+
+
+// WEAK
+
+if(strength === 1){
+
+    strengthText.innerHTML = "Weak Password";
+
+    strengthText.style.color = "#ef4444";
+
+    strengthBar.style.width = "25%";
+
+    strengthBar.style.background = "#ef4444";
+
+    feedbackText.innerHTML =
+    "Your password is too weak. Try adding numbers, symbols, and uppercase letters.";
+
+}
+
+
+// MEDIUM
+
+else if(strength === 2){
+
+    strengthText.innerHTML = "Medium Password";
+
+    strengthText.style.color = "#f59e0b";
+
+    strengthBar.style.width = "50%";
+
+    strengthBar.style.background = "#f59e0b";
+
+    feedbackText.innerHTML =
+    "Good start! Add more security features to improve your password.";
+
+}
+
+
+// STRONG
+
+else if(strength === 3){
+
+    strengthText.innerHTML = "Strong Password";
+
+    strengthText.style.color = "#206ABC";
+
+    strengthBar.style.width = "75%";
+
+    strengthBar.style.background = "#206ABC";
+
+    feedbackText.innerHTML =
+    "Great job! Your password is strong and safer online.";
+
+}
+
+
+// EXCELLENT
+
+else if(strength === 4){
+
+    strengthText.innerHTML = "Excellent Password";
+
+    strengthText.style.color = "#22c55e";
+
+    strengthBar.style.width = "100%";
+
+    strengthBar.style.background = "#22c55e";
+
+    feedbackText.innerHTML = `
+
+    <div class="mt-6 text-center">
+
+        <div class="text-7xl mb-6">
+        🏆
+        </div>
+
+        <h2 class="text-4xl font-extrabold text-[#22c55e] mb-4">
+        Congratulations Cyber Hero!
+        </h2>
+
+        <p class="text-2xl leading-relaxed text-slate-700">
+        Excellent! Your password is highly secure against cyber threats.
+        You created a strong password using symbols, numbers, uppercase letters, and a secure structure.
+        </p>
+
+    </div>
+
+    `;
+
+}
+
+
+// VERY WEAK
+
+else{
+
+    strengthText.innerHTML = "Very Weak Password";
+
+    strengthText.style.color = "#ef4444";
+
+    strengthBar.style.width = "10%";
+
+    strengthBar.style.background = "#ef4444";
+
+    feedbackText.innerHTML =
+    "Create a longer password using letters, numbers, and symbols.";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

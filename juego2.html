@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CyberQuest | Phishing Detector</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+
+<style>
+
+body{
+    font-family:'Sora',sans-serif;
+    background:#FAF9F6;
+    overflow-x:hidden;
+    color:#0E155E;
+}
+
+.glass-card{
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.8);
+}
+
+.cta-gradient{
+    background:linear-gradient(135deg,#206ABC,#7997E6);
+}
+
+.cyber-glow{
+    box-shadow:0 0 30px rgba(121,151,230,0.25);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="fixed inset-0 overflow-hidden -z-10">
+
+<div class="absolute top-20 left-10 w-96 h-96 bg-pink-400/20 rounded-full blur-[120px]"></div>
+
+<div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-400/20 rounded-full blur-[120px]"></div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-12 py-4 bg-white/50 backdrop-blur-xl border-b border-white/20 shadow-[0_0_20px_rgba(179,122,212,0.2)]">
+
+<div class="flex items-center gap-3">
+
+<img src="img/logo.png"
+alt="CyberQuest Logo"
+class="w-12 h-12 object-contain">
+
+<div class="text-[32px] font-extrabold text-[#ff65c5]">
+    CyberQuest
+</div>
+
+</div>
+
+<!-- MENU -->
+
+<div class="hidden md:flex items-center gap-10">
+
+<a class="hover:text-[#206ABC] transition-all" href="home.html">
+    Home
+</a>
+
+<a class="font-bold text-[#206ABC] border-b-2 border-[#206ABC] pb-1" href="missions.html">
+    Mission Hub
+</a>
+
+<a class="hover:text-[#206ABC] transition-all" href="learn.html">
+    Learn Center
+</a>
+
+</div>
+
+<!-- BUTTONS -->
+
+<div class="flex items-center gap-4">
+
+<button onclick="openModal('login')"
+class="px-5 py-2 rounded-full border border-[#206ABC]/20 text-[#206ABC] hover:bg-[#206ABC]/10 transition-all font-bold">
+
+    Login
+
+</button>
+
+<button onclick="openModal('register')"
+class="cta-gradient text-white px-6 py-2 rounded-full font-bold shadow-lg hover:scale-105 transition-all">
+
+    Sign Up
+
+</button>
+
+</div>
+
+</nav>
+
+<!-- MAIN -->
+
+<section class="min-h-screen pt-40 px-10 pb-20">
+
+<div class="max-w-5xl mx-auto" id="gameContainer">
+
+<!-- TITLE -->
+
+<div class="text-center mb-16">
+
+<h1 class="text-6xl font-extrabold mb-6 text-[#0E155E]">
+    Phishing Detector
+</h1>
+
+<p class="text-2xl text-[#206ABC] font-semibold">
+    Can you detect fake emails and online scams?
+</p>
+
+<p id="questionNumber" class="mt-6 text-xl font-bold text-[#B37AD4]">
+    Mission 1 of 5
+</p>
+
+</div>
+
+<!-- EMAIL CARD -->
+
+<div class="glass-card rounded-[2rem] p-10 cyber-glow">
+
+<!-- HEADER -->
+
+<div class="flex items-center gap-4 mb-8">
+
+<div class="w-16 h-16 rounded-full bg-[#B37AD4]/20 flex items-center justify-center">
+
+<span class="material-symbols-outlined text-[#B37AD4] text-4xl">
+mail
+</span>
+
+</div>
+
+<div>
+
+<h2 class="text-2xl font-bold text-[#206ABC]">
+    Incoming Email
+</h2>
+
+<p class="text-slate-500">
+    Analyze the message carefully
+</p>
+
+</div>
+
+</div>
+
+<!-- EMAIL CONTENT -->
+
+<div id="emailBox"
+class="bg-white rounded-[1.5rem] p-8 shadow-md mb-10">
+</div>
+
+<!-- OPTIONS -->
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+<button id="safeBtn"
+onclick="checkAnswer('safe')"
+class="bg-white rounded-[1.5rem] p-6 shadow-md hover:scale-105 transition-all border-2 border-transparent hover:border-[#206ABC]">
+
+<div class="text-5xl mb-4">
+✅
+</div>
+
+<h3 class="text-2xl font-bold text-[#206ABC]">
+    Safe
+</h3>
+
+</button>
+
+<button id="suspiciousBtn"
+onclick="checkAnswer('suspicious')"
+class="bg-white rounded-[1.5rem] p-6 shadow-md hover:scale-105 transition-all border-2 border-transparent hover:border-[#B37AD4]">
+
+<div class="text-5xl mb-4">
+⚠️
+</div>
+
+<h3 class="text-2xl font-bold text-[#B37AD4]">
+    Suspicious
+</h3>
+
+</button>
+
+<button id="phishingBtn"
+onclick="checkAnswer('phishing')"
+class="bg-white rounded-[1.5rem] p-6 shadow-md hover:scale-105 transition-all border-2 border-transparent hover:border-red-500">
+
+<div class="text-5xl mb-4">
+🚨
+</div>
+
+<h3 class="text-2xl font-bold text-red-500">
+    Phishing
+</h3>
+
+</button>
+
+</div>
+
+<!-- RESULT -->
+
+<div id="resultBox"
+class="hidden mt-12 rounded-[2rem] p-8 text-center">
+
+<h2 id="resultTitle"
+class="text-4xl font-extrabold mb-6">
+</h2>
+
+<p id="resultText"
+class="text-xl leading-relaxed max-w-3xl mx-auto">
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SCRIPT -->
+
+<script>
+
+const questions = [
+
+{
+email: `
+<p class="text-slate-500 mb-2">From: support@paypaI-security.com</p>
+<p class="text-slate-500 mb-6">Subject: Urgent Account Verification</p>
+
+<div class="space-y-5 text-lg text-slate-700 leading-relaxed">
+
+<p>Your account has been suspended.</p>
+
+<p>Please verify your information immediately using the link below.</p>
+
+<p class="text-[#206ABC] underline">
+www.paypaI-security-verification-login.net
+</p>
+
+</div>
+`,
+correct: "phishing",
+explanation: "This is phishing because the sender and link are fake."
+},
+
+{
+email: `
+<p class="text-slate-500 mb-2">From: netflix@email.netflix.com</p>
+<p class="text-slate-500 mb-6">Subject: New Login Detected</p>
+
+<div class="space-y-5 text-lg text-slate-700 leading-relaxed">
+
+<p>We detected a login from a new device.</p>
+
+<p>If this was you, no action is needed.</p>
+
+</div>
+`,
+correct: "safe",
+explanation: "Correct. This appears to be a legitimate Netflix notification."
+},
+
+{
+email: `
+<p class="text-slate-500 mb-2">From: free-vbucks@gamingbonus.ru</p>
+<p class="text-slate-500 mb-6">Subject: Claim Free Rewards</p>
+
+<div class="space-y-5 text-lg text-slate-700 leading-relaxed">
+
+<p>Congratulations!</p>
+
+<p>You won free gaming rewards. Click below now.</p>
+
+<p class="text-[#206ABC] underline">
+www.free-vbucks-prize.ru
+</p>
+
+</div>
+`,
+correct: "phishing",
+explanation: "This email offers fake rewards to steal information."
+},
+
+{
+email: `
+<p class="text-slate-500 mb-2">From: school@oxfordschool.edu</p>
+<p class="text-slate-500 mb-6">Subject: Science Fair Reminder</p>
+
+<div class="space-y-5 text-lg text-slate-700 leading-relaxed">
+
+<p>Reminder for tomorrow’s STEM presentation.</p>
+
+<p>Please arrive at 8:00 AM.</p>
+
+</div>
+`,
+correct: "safe",
+explanation: "Correct. This is a normal school email."
+},
+
+{
+email: `
+<p class="text-slate-500 mb-2">From: notifications@zoom.com</p>
+<p class="text-slate-500 mb-6">Subject: Upcoming Meeting Reminder</p>
+
+<div class="space-y-5 text-lg text-slate-700 leading-relaxed">
+
+<p>Your scheduled meeting starts in 30 minutes.</p>
+
+<p>Click the Zoom app to join your session.</p>
+
+</div>
+`,
+correct: "safe",
+explanation: "Correct. This appears to be a legitimate Zoom notification."
+},
+
+];
+
+let currentQuestion = 0;
+
+let score = 0;
+
+function loadQuestion(){
+
+document.getElementById("emailBox").innerHTML =
+questions[currentQuestion].email;
+
+document.getElementById("questionNumber").innerHTML =
+`Mission ${currentQuestion + 1} of 5`;
+
+}
+
+function checkAnswer(answer){
+
+const resultBox = document.getElementById("resultBox");
+
+const resultTitle = document.getElementById("resultTitle");
+
+const resultText = document.getElementById("resultText");
+
+resultBox.classList.remove("hidden");
+
+const correctAnswer = questions[currentQuestion].correct;
+
+if(answer === correctAnswer){
+
+score++;
+
+resultBox.className =
+"mt-12 rounded-[2rem] p-8 text-center bg-green-100 border-4 border-green-400";
+
+resultTitle.innerHTML = "Correct!";
+
+resultTitle.style.color = "#22c55e";
+
+resultText.innerHTML =
+questions[currentQuestion].explanation;
+
+}
+
+else{
+
+resultBox.className =
+"mt-12 rounded-[2rem] p-8 text-center bg-red-100 border-4 border-red-400";
+
+resultTitle.innerHTML = "Incorrect";
+
+resultTitle.style.color = "#ef4444";
+
+resultText.innerHTML =
+`Correct answer: <strong>${correctAnswer.toUpperCase()}</strong><br><br>${questions[currentQuestion].explanation}`;
+
+}
+
+document.getElementById("safeBtn").disabled = true;
+
+document.getElementById("suspiciousBtn").disabled = true;
+
+document.getElementById("phishingBtn").disabled = true;
+
+setTimeout(() => {
+
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+
+loadQuestion();
+
+resultBox.classList.add("hidden");
+
+document.getElementById("safeBtn").disabled = false;
+
+document.getElementById("suspiciousBtn").disabled = false;
+
+document.getElementById("phishingBtn").disabled = false;
+
+}
+
+else{
+
+showFinalScreen();
+
+}
+
+}, 2500);
+
+}
+
+function showFinalScreen(){
+
+document.getElementById("gameContainer").innerHTML = `
+
+<div class="glass-card rounded-[2rem] p-12 text-center cyber-glow">
+
+<div class="text-8xl mb-8">
+🏆
+</div>
+
+<h1 class="text-6xl font-extrabold mb-6 text-[#22c55e]">
+Mission Complete!
+</h1>
+
+<p class="text-3xl text-[#206ABC] font-bold mb-8">
+You completed the Phishing Detector Challenge.
+</p>
+
+<p class="text-2xl text-slate-700 mb-10">
+Final Score: ${score}/5
+</p>
+
+<div class="bg-[#0E155E] rounded-[2rem] p-8 text-white max-w-3xl mx-auto">
+
+<h2 class="text-3xl font-bold text-[#CAA9F3] mb-6">
+Congratulations Cyber Hero!
+</h2>
+
+<p class="text-xl leading-relaxed text-white/80">
+
+You improved your cybersecurity awareness and learned how to identify dangerous online scams, fake emails, and phishing attacks.
+
+</p>
+
+</div>
+
+<a href="missions.html">
+
+<button class="mt-10 px-10 py-5 rounded-[1.5rem] cta-gradient text-white text-2xl font-bold hover:scale-105 transition-all">
+
+Back to Mission Hub
+
+</button>
+
+</a>
+
+</div>
+
+`;
+
+}
+
+window.onload = loadQuestion;
+
+</script>
+
+</body>
+
+</html>
